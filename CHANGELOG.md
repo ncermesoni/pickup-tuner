@@ -6,6 +6,8 @@ All notable changes to Pickup Tuner are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
 ### Added
 - App icon: a tilted zebra humbucker with one lit pole piece, on the executable
   and the app window.
@@ -29,5 +31,6 @@ First public release.
 - Persistent settings (device, grid shape, pickup names, reference pitch).
 - Release builds run windowless (Windows GUI subsystem).
 
-[Unreleased]: https://github.com/ncermesoni/pickup-tuner/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ncermesoni/pickup-tuner/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/ncermesoni/pickup-tuner/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ncermesoni/pickup-tuner/releases/tag/v0.1.0
