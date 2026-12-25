@@ -127,12 +127,12 @@ pub fn paint_dial_face(painter: &egui::Painter, rect: egui::Rect) {
             egui::pos2(rect.left() + r, rect.top() + 1.0),
             egui::pos2(rect.right() - r, rect.top() + 1.0),
         ],
-        egui::Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, 150)),
+        egui::Stroke::new(1.0_f32, Color32::from_rgba_unmultiplied(255, 255, 255, 150)),
     );
     painter.rect_stroke(
         rect,
         r,
-        egui::Stroke::new(1.0, DIAL_EDGE),
+        egui::Stroke::new(1.0_f32, DIAL_EDGE),
         egui::StrokeKind::Inside,
     );
 }
@@ -141,7 +141,7 @@ pub fn paint_dial_face(painter: &egui::Painter, rect: egui::Rect) {
 pub fn faceplate_frame() -> egui::Frame {
     egui::Frame::new()
         .fill(PLATE)
-        .stroke(egui::Stroke::new(1.0, PLATE_EDGE))
+        .stroke(egui::Stroke::new(1.0_f32, PLATE_EDGE))
         .corner_radius(6.0)
         .inner_margin(egui::Margin::same(13))
         .shadow(egui::epaint::Shadow {
@@ -219,7 +219,7 @@ pub fn apply(ctx: &egui::Context) {
     // Popups, tooltips and menus are cream faceplate with dark ink — readable
     // by construction (the contrast rule: never dark ink on a dark bubble).
     v.window_fill = PLATE;
-    v.window_stroke = egui::Stroke::new(1.0, PLATE_EDGE);
+    v.window_stroke = egui::Stroke::new(1.0_f32, PLATE_EDGE);
     v.panel_fill = CHASSIS_2;
     v.override_text_color = Some(INK);
     // Input/value fields are light recessed cream so their dark-ink readouts
@@ -229,39 +229,39 @@ pub fn apply(ctx: &egui::Context) {
     v.faint_bg_color = PLATE_2;
 
     // Controls are raised cream chips on the faceplate.
-    let edge = egui::Stroke::new(1.0, PLATE_EDGE);
+    let edge = egui::Stroke::new(1.0_f32, PLATE_EDGE);
     v.widgets.noninteractive.bg_fill = PLATE;
     v.widgets.noninteractive.weak_bg_fill = PLATE;
-    v.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0, INK);
-    v.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0, PLATE_EDGE);
+    v.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0_f32, INK);
+    v.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0_f32, PLATE_EDGE);
 
     {
         let w = &mut v.widgets.inactive;
         w.bg_fill = CONTROL;
         w.weak_bg_fill = CONTROL;
-        w.fg_stroke = egui::Stroke::new(1.0, INK);
+        w.fg_stroke = egui::Stroke::new(1.0_f32, INK);
         w.bg_stroke = edge;
         w.corner_radius = 4.into();
     }
     for w in [&mut v.widgets.hovered, &mut v.widgets.active] {
         w.bg_fill = CONTROL_HOVER;
         w.weak_bg_fill = CONTROL_HOVER;
-        w.fg_stroke = egui::Stroke::new(1.0, INK_STRONG);
+        w.fg_stroke = egui::Stroke::new(1.0_f32, INK_STRONG);
         w.bg_stroke = edge;
         w.corner_radius = 4.into();
     }
     v.widgets.open.bg_fill = CONTROL;
     v.widgets.open.weak_bg_fill = CONTROL;
-    v.widgets.open.fg_stroke = egui::Stroke::new(1.0, INK_STRONG);
+    v.widgets.open.fg_stroke = egui::Stroke::new(1.0_f32, INK_STRONG);
     v.widgets.open.bg_stroke = edge;
 
     // Selection / focus is a brass wash + ring.
     v.selection.bg_fill = BRASS.gamma_multiply(0.30);
-    v.selection.stroke = egui::Stroke::new(1.0, BRASS_DEEP);
+    v.selection.stroke = egui::Stroke::new(1.0_f32, BRASS_DEEP);
     v.hyperlink_color = BRASS_DEEP;
     v.warn_fg_color = AMBER;
     v.error_fg_color = OXBLOOD;
-    v.window_stroke = egui::Stroke::new(1.0, CHASSIS_LINE);
+    v.window_stroke = egui::Stroke::new(1.0_f32, CHASSIS_LINE);
 
     ctx.set_visuals(v);
 

@@ -374,7 +374,7 @@ impl eframe::App for App {
                     });
                     ui.add_space(4.0);
                     egui::Frame::new()
-                        .stroke(egui::Stroke::new(1.0, theme::BRASS_DEEP))
+                        .stroke(egui::Stroke::new(1.0_f32, theme::BRASS_DEEP))
                         .corner_radius(3.0)
                         .inner_margin(egui::Margin::symmetric(6, 2))
                         .show(ui, |ui| {
@@ -438,7 +438,7 @@ impl eframe::App for App {
         .hline(
             ctx.screen_rect().x_range(),
             top.response.rect.bottom(),
-            egui::Stroke::new(1.0, theme::CHASSIS_LINE),
+            egui::Stroke::new(1.0_f32, theme::CHASSIS_LINE),
         );
         if reconnect_clicked {
             self.apply_audio_config();

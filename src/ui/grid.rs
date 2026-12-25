@@ -92,7 +92,7 @@ fn cell(
     painter.rect_stroke(
         rect,
         r,
-        egui::Stroke::new(1.0, Color32::from_black_alpha(28)),
+        egui::Stroke::new(1.0_f32, Color32::from_black_alpha(28)),
         egui::StrokeKind::Inside,
     );
 
@@ -179,20 +179,20 @@ fn cell(
         painter.rect_stroke(
             rect.expand(pulse * 3.0),
             r,
-            egui::Stroke::new(2.0, theme::BRASS.gamma_multiply(1.0 - pulse)),
+            egui::Stroke::new(2.0_f32, theme::BRASS.gamma_multiply(1.0 - pulse)),
             egui::StrokeKind::Outside,
         );
         painter.rect_stroke(
             rect.shrink(1.0),
             r,
-            egui::Stroke::new(2.0, theme::BRASS),
+            egui::Stroke::new(2.0_f32, theme::BRASS),
             egui::StrokeKind::Inside,
         );
     } else if selected {
         painter.rect_stroke(
             rect.shrink(1.0),
             r,
-            egui::Stroke::new(2.0, theme::BRASS),
+            egui::Stroke::new(2.0_f32, theme::BRASS),
             egui::StrokeKind::Inside,
         );
     }
@@ -225,17 +225,17 @@ fn mode_strip(
     let (fill, stroke) = match capture_state {
         CaptureState::Armed => (
             Color32::from_rgba_unmultiplied(0xd6, 0xa2, 0x4e, 40),
-            egui::Stroke::new(1.0, theme::AMBER.gamma_multiply(0.6)),
+            egui::Stroke::new(1.0_f32, theme::AMBER.gamma_multiply(0.6)),
         ),
         CaptureState::Capturing => (
             Color32::from_rgba_unmultiplied(0x6a, 0xa0, 0x43, 46),
-            egui::Stroke::new(1.0, theme::OLIVE.gamma_multiply(0.6)),
+            egui::Stroke::new(1.0_f32, theme::OLIVE.gamma_multiply(0.6)),
         ),
         CaptureState::Idle if row_done => (
             Color32::from_rgba_unmultiplied(0x6a, 0xa0, 0x43, 36),
-            egui::Stroke::new(1.0, theme::OLIVE.gamma_multiply(0.45)),
+            egui::Stroke::new(1.0_f32, theme::OLIVE.gamma_multiply(0.45)),
         ),
-        CaptureState::Idle => (Color32::TRANSPARENT, egui::Stroke::new(1.0, theme::PLATE_EDGE)),
+        CaptureState::Idle => (Color32::TRANSPARENT, egui::Stroke::new(1.0_f32, theme::PLATE_EDGE)),
     };
 
     egui::Frame::new()

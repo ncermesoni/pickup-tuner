@@ -28,7 +28,7 @@ fn top_bevel(painter: &egui::Painter, rect: Rect, alpha: u8) {
             pos2(rect.left() + RADIUS, rect.top() + 1.0),
             pos2(rect.right() - RADIUS, rect.top() + 1.0),
         ],
-        Stroke::new(1.0, Color32::from_white_alpha(alpha)),
+        Stroke::new(1.0_f32, Color32::from_white_alpha(alpha)),
     );
 }
 
@@ -41,7 +41,7 @@ fn raised_face(painter: &egui::Painter, rect: Rect, fill: Color32, enabled: bool
     if enabled {
         top_bevel(painter, rect, 130);
     }
-    painter.rect_stroke(rect, RADIUS, Stroke::new(1.0, theme::PLATE_EDGE), StrokeKind::Inside);
+    painter.rect_stroke(rect, RADIUS, Stroke::new(1.0_f32, theme::PLATE_EDGE), StrokeKind::Inside);
 }
 
 /// Paint a recessed dark-ish track (segmented-toggle / slider groove).
@@ -53,9 +53,9 @@ fn recessed(painter: &egui::Painter, rect: Rect, fill: Color32) {
             pos2(rect.left() + RADIUS, rect.top() + 1.0),
             pos2(rect.right() - RADIUS, rect.top() + 1.0),
         ],
-        Stroke::new(1.0, Color32::from_black_alpha(60)),
+        Stroke::new(1.0_f32, Color32::from_black_alpha(60)),
     );
-    painter.rect_stroke(rect, RADIUS, Stroke::new(1.0, theme::PLATE_EDGE), StrokeKind::Inside);
+    painter.rect_stroke(rect, RADIUS, Stroke::new(1.0_f32, theme::PLATE_EDGE), StrokeKind::Inside);
 }
 
 fn label_size(ui: &Ui, text: &str, font: &egui::FontId) -> Vec2 {
@@ -156,12 +156,12 @@ pub fn stepper(ui: &mut Ui, id_salt: &str, value: &mut usize, min: usize, max: u
         painter.vline(
             bx,
             (rect.top() + 2.0)..=(rect.bottom() - 2.0),
-            Stroke::new(1.0, theme::PLATE_EDGE),
+            Stroke::new(1.0_f32, theme::PLATE_EDGE),
         );
         painter.hline(
             (bx)..=(rect.right()),
             rect.center().y,
-            Stroke::new(1.0, theme::PLATE_EDGE),
+            Stroke::new(1.0_f32, theme::PLATE_EDGE),
         );
         let arrow = |painter: &egui::Painter, r: Rect, glyph: &str, hot: bool, can: bool| {
             let c = if enabled && can {
@@ -243,7 +243,7 @@ pub fn panel<R>(ui: &mut Ui, add_contents: impl FnOnce(&mut Ui) -> R) -> R {
     // inset top-bevel highlight, just inside the panel's top edge
     ui.painter().line_segment(
         [pos2(rect.left() + 8.0, rect.top() + 1.5), pos2(rect.right() - 8.0, rect.top() + 1.5)],
-        Stroke::new(1.0, Color32::from_white_alpha(140)),
+        Stroke::new(1.0_f32, Color32::from_white_alpha(140)),
     );
     inner.inner
 }

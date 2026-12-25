@@ -40,7 +40,7 @@ fn divider(ui: &mut egui::Ui) {
     ui.painter().hline(
         rect.x_range(),
         rect.center().y,
-        egui::Stroke::new(1.0, theme::PLATE_EDGE),
+        egui::Stroke::new(1.0_f32, theme::PLATE_EDGE),
     );
     ui.add_space(10.0);
 }
