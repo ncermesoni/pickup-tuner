@@ -6,6 +6,10 @@ All notable changes to Pickup Tuner are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- App icon: a tilted zebra humbucker with one lit pole piece, on the executable
+  and the app window.
+
 ## [0.1.0] - 2026-06-14
 
 First public release.
